@@ -6,7 +6,6 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from apps.catalog.models import Product
-from apps.cms.models import SiteSettings
 
 
 class Command(BaseCommand):
@@ -14,7 +13,7 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
-        if Product.objects.exists() or SiteSettings.objects.exists():
+        if Product.objects.exists():
             self.stdout.write("Storefront already initialized; skipping.")
             return
         fixture = Path(settings.BASE_DIR) / "storefront.json"
