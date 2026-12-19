@@ -38,3 +38,16 @@ cd ../frontend && cp .env.example .env.local && npm install && npm run dev
 1. Serializers/viewsets, cart + discount validation, Paystack init + webhook (idempotent stock decrement)
 2. Seed command, storefront pages
 3. Admin dashboard, reports (CSV/PDF), audit hooks, emails
+
+## Render preview deployment
+
+The included `render.yaml` defines a Docker web service and a PostgreSQL database.
+In Render, create a Blueprint and connect this repository. The web service runs
+Next.js and Django together and applies migrations on startup.
+
+The free database expires after 30 days. The preview has no Paystack credentials
+and is unsuitable for real orders. Uploaded files on the free service are
+ephemeral. Use durable media storage and a paid database before production use.
+
+The database starts empty. The existing `seed_demo` command creates demo users
+and orders, including a demo administrator, so it is not run automatically.
