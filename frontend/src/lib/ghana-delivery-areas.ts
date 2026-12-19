@@ -1,0 +1,18 @@
+export const GHANA_DELIVERY_AREAS: Record<string, string[]> = {
+  Ahafo: ["Goaso", "Duayaw Nkwanta", "Mim", "Kenyasi"],
+  Ashanti: ["Kumasi", "Obuasi", "Ejisu", "Konongo", "Asante Mampong", "Offinso", "Bekwai", "Tepa"],
+  Bono: ["Sunyani", "Berekum", "Dormaa Ahenkro", "Wenchi", "Sampa"],
+  "Bono East": ["Techiman", "Kintampo", "Nkoranza", "Atebubu", "Yeji"],
+  Central: ["Cape Coast", "Kasoa", "Winneba", "Elmina", "Mankesim", "Agona Swedru"],
+  Eastern: ["Koforidua", "Nkawkaw", "Suhum", "Nsawam", "Aburi", "Akosombo", "Somanya", "Akim Oda"],
+  "Greater Accra": ["Accra", "Tema", "Dodowa", "Ada Foah", "Prampram", "Amasaman", "Oyibi"],
+  Northern: ["Tamale", "Yendi", "Savelugu", "Bimbilla", "Tolon"],
+  "North East": ["Nalerigu", "Walewale", "Gambaga", "Chereponi"],
+  Oti: ["Dambai", "Nkwanta", "Kete Krachi", "Jasikan", "Kadjebi"],
+  Savannah: ["Damongo", "Salaga", "Bole", "Sawla", "Buipe"],
+  "Upper East": ["Bolgatanga", "Navrongo", "Bawku", "Bongo", "Zebilla"],
+  "Upper West": ["Wa", "Jirapa", "Lawra", "Tumu", "Nandom"],
+  Volta: ["Ho", "Hohoe", "Keta", "Aflao", "Sogakope", "Kpando", "Akatsi"],
+  Western: ["Sekondi-Takoradi", "Tarkwa", "Axim", "Prestea", "Shama", "Elubo"],
+  "Western North": ["Sefwi Wiawso", "Bibiani", "Enchi", "Juaboso"],
+};

@@ -7,6 +7,7 @@ import { FormEvent, Suspense, useEffect, useState } from "react";
 import { Button } from "../../../components/ui/Button";
 import { Address, apiFetch, formatGHS, Order, ShippingMethod } from "../../../lib/api";
 import { useAuthStore } from "../../../lib/auth";
+import { GHANA_DELIVERY_AREAS } from "../../../lib/ghana-delivery-areas";
 import { getCartSubtotal, useCartStore } from "../../../lib/cart";
 import { isDemoPaystack, loadPaystackScript, PAYSTACK_PUBLIC_KEY } from "../../../lib/paystack";
 
@@ -22,8 +23,9 @@ function CheckoutContent() {
   const [shipName, setShipName] = useState("");
   const [line1, setLine1] = useState("");
   const [line2, setLine2] = useState("");
-  const [city, setCity] = useState("Kumasi");
-  const [region, setRegion] = useState("Ashanti");
+  const [city, setCity] = useState("");
+  const [region, setRegion] = useState("");
+  const [customTown, setCustomTown] = useState(false);
   const [shippingMethodId, setShippingMethodId] = useState<number | null>(null);
 
   const [promoCode, setPromoCode] = useState(searchParams.get("promo") || "");
@@ -71,6 +73,7 @@ function CheckoutContent() {
       setLine2(def.line2);
       setCity(def.city);
       setRegion(def.region);
+      setCustomTown(!GHANA_DELIVERY_AREAS[def.region]?.includes(def.city));
     }
   }, [addresses, line1]);
 
@@ -263,8 +266,65 @@ function CheckoutContent() {
               />
             </div>
             <div>
+              <label htmlFor="chk-region" className="mb-1.5 block text-xs uppercase tracking-wider text-neutral-700">
+                Region <span aria-hidden="true">*</span>
+              </label>
+              <select
+                id="chk-region"
+                name="ship_region"
+                required
+                autoComplete="address-level1"
+                value={region}
+                onChange={(e) => {
+                  setRegion(e.target.value);
+                  setCity("");
+                  setCustomTown(false);
+                }}
+                className="min-h-12 w-full rounded-xl border border-neutral-300 bg-white px-4 text-base text-black transition-colors focus:border-black focus:outline-none"
+              >
+                <option value="">Select a region</option>
+                {Object.keys(GHANA_DELIVERY_AREAS).sort().map((name) => (
+                  <option key={name} value={name}>{name}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="chk-city" className="mb-1.5 block text-xs uppercase tracking-wider text-neutral-700">
+                Town / City <span aria-hidden="true">*</span>
+              </label>
+              <select
+                id="chk-city"
+                required
+                disabled={!region}
+                value={customTown ? "__other__" : city}
+                onChange={(e) => {
+                  setCustomTown(e.target.value === "__other__");
+                  setCity(e.target.value === "__other__" ? "" : e.target.value);
+                }}
+                className="min-h-12 w-full rounded-xl border border-neutral-300 bg-white px-4 text-base text-black transition-colors focus:border-black focus:outline-none disabled:opacity-60"
+              >
+                <option value="">Select a town</option>
+                {(GHANA_DELIVERY_AREAS[region] || []).map((town) => (
+                  <option key={town} value={town}>{town}</option>
+                ))}
+                <option value="__other__">Other town</option>
+              </select>
+              {customTown && (
+                <input
+                  name="ship_city"
+                  aria-label="Enter your town"
+                  autoComplete="address-level2"
+                  required
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  placeholder="Enter your town"
+                  className="mt-3 min-h-12 w-full rounded-xl border border-neutral-300 bg-white px-4 text-base text-black transition-colors focus:border-black focus:outline-none"
+                />
+              )}
+            </div>
+            <div>
               <label htmlFor="chk-line1" className="mb-1.5 block text-xs uppercase tracking-wider text-neutral-700">
-                Street Address <span aria-hidden="true">*</span>
+                Delivery Location <span aria-hidden="true">*</span>
               </label>
               <input
                 id="chk-line1"
@@ -274,6 +334,7 @@ function CheckoutContent() {
                 autoComplete="address-line1"
                 value={line1}
                 onChange={(e) => setLine1(e.target.value)}
+                placeholder="Street, house number or landmark"
                 className="min-h-12 w-full rounded-xl border border-neutral-300 bg-white px-4 text-base text-black transition-colors focus:border-black focus:outline-none"
               />
             </div>
@@ -290,37 +351,6 @@ function CheckoutContent() {
                 onChange={(e) => setLine2(e.target.value)}
                 className="min-h-12 w-full rounded-xl border border-neutral-300 bg-white px-4 text-base text-black transition-colors focus:border-black focus:outline-none"
               />
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label htmlFor="chk-city" className="mb-1.5 block text-xs uppercase tracking-wider text-neutral-700">
-                  City <span aria-hidden="true">*</span>
-                </label>
-                <input
-                  id="chk-city"
-                  name="ship_city"
-                  type="text"
-                  required
-                  autoComplete="address-level2"
-                  value={city}
-                  onChange={(e) => setCity(e.target.value)}
-                  className="min-h-12 w-full rounded-xl border border-neutral-300 bg-white px-4 text-base text-black transition-colors focus:border-black focus:outline-none"
-                />
-              </div>
-              <div>
-                <label htmlFor="chk-region" className="mb-1.5 block text-xs uppercase tracking-wider text-neutral-700">
-                  Region
-                </label>
-                <input
-                  id="chk-region"
-                  name="ship_region"
-                  type="text"
-                  autoComplete="address-level1"
-                  value={region}
-                  onChange={(e) => setRegion(e.target.value)}
-                  className="min-h-12 w-full rounded-xl border border-neutral-300 bg-white px-4 text-base text-black transition-colors focus:border-black focus:outline-none"
-                />
-              </div>
             </div>
           </fieldset>
 
