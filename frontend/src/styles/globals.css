@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white text-espresso font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-serif text-espresso;
+  }
+}
+
+/* Native <dialog> modal scroll containment & backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(59, 36, 27, 0);
+  backdrop-filter: blur(2px);
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+dialog[open]::backdrop {
+  background-color: rgba(59, 36, 27, 0.45);
+  @starting-style {
+    background-color: rgba(59, 36, 27, 0);
+  }
+}
+
+/* Top-layer modal dialog entry/exit animation */
+dialog.dorelle-modal {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.dorelle-modal {
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+dialog.dorelle-modal[open]:not([data-closing]) {
+  opacity: 1;
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.dorelle-modal[open]:not([data-closing]) {
+    transform: translateY(0) scale(1);
+    @starting-style {
+      transform: translateY(10px) scale(0.96);
+    }
+  }
+}
+
+/* Top-layer mobile drawer slide-in/out animation */
+dialog.dorelle-drawer {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.32s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.dorelle-drawer {
+    transform: translateX(-100%);
+  }
+}
+
+dialog.dorelle-drawer[open]:not([data-closing]) {
+  opacity: 1;
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.dorelle-drawer[open]:not([data-closing]) {
+    transform: translateX(0);
+    @starting-style {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+dialog.dorelle-modal[data-closing]::backdrop,
+dialog.dorelle-drawer[data-closing]::backdrop {
+  background-color: rgba(59, 36, 27, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.dorelle-modal,
+  dialog.dorelle-drawer,
+  dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* Staggered hero and scroll reveal animations */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes dorelle-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes dorelle-media-settle {
+    from {
+      opacity: 0;
+      transform: scale(1.06);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-hero-rise {
+    animation: dorelle-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-hero-media {
+    animation: dorelle-media-settle 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes dorelle-scroll-enter {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scroll-reveal {
+      animation: dorelle-scroll-enter auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+
+/* Post-interaction invalid cue */
+input:user-invalid,
+textarea:user-invalid,
+select:user-invalid {
+  border-color: #991b1b;
+}
+
+/* Accessible responsive table container */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.table-wrapper table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
