@@ -1,0 +1,1061 @@
+[
+{
+  "model": "catalog.category",
+  "pk": 1,
+  "fields": {
+    "name": "Rings",
+    "slug": "rings",
+    "image": "categories/cat-rings_FQlvilL.jpg",
+    "is_visible": true,
+    "position": 1
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 2,
+  "fields": {
+    "name": "Necklaces",
+    "slug": "necklaces",
+    "image": "categories/cat-necklaces_dnB8fUH.jpg",
+    "is_visible": true,
+    "position": 2
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 3,
+  "fields": {
+    "name": "Bracelets",
+    "slug": "bracelets",
+    "image": "categories/cat-bracelets_vMmOekr.jpg",
+    "is_visible": true,
+    "position": 3
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 4,
+  "fields": {
+    "name": "Earrings",
+    "slug": "earrings",
+    "image": "categories/cat-earrings_DMpaFfm.jpg",
+    "is_visible": true,
+    "position": 4
+  }
+},
+{
+  "model": "catalog.collection",
+  "pk": 1,
+  "fields": {
+    "name": "Signature Gold",
+    "slug": "signature-gold",
+    "description": "Architectural silhouettes finished in warm yellow and rose gold.",
+    "image": "collections/col-signature-gold_FPhUoWr.jpg",
+    "is_visible": true,
+    "position": 1
+  }
+},
+{
+  "model": "catalog.collection",
+  "pk": 2,
+  "fields": {
+    "name": "Bridal & Heirloom",
+    "slug": "bridal-heirloom",
+    "description": "Luminous lab-grown diamond solitaires and eternity bands.",
+    "image": "collections/col-bridal-heirloom_KHZ1rU8.jpg",
+    "is_visible": true,
+    "position": 2
+  }
+},
+{
+  "model": "catalog.collection",
+  "pk": 3,
+  "fields": {
+    "name": "Sculptural Pearls",
+    "slug": "sculptural-pearls",
+    "description": "Hand-matched freshwater pearls and mother-of-pearl talismans.",
+    "image": "collections/col-sculptural-pearls_jpghs29.jpg",
+    "is_visible": true,
+    "position": 3
+  }
+},
+{
+  "model": "catalog.collection",
+  "pk": 4,
+  "fields": {
+    "name": "Everyday Fine",
+    "slug": "everyday-fine",
+    "description": "Weightless chains, pendants, and stacking bands meant for daily wear.",
+    "image": "collections/col-everyday-fine_TDBZIHq.jpg",
+    "is_visible": true,
+    "position": 4
+  }
+},
+{
+  "model": "catalog.material",
+  "pk": 1,
+  "fields": {
+    "name": "Yellow Gold"
+  }
+},
+{
+  "model": "catalog.material",
+  "pk": 2,
+  "fields": {
+    "name": "Rose Gold"
+  }
+},
+{
+  "model": "catalog.material",
+  "pk": 3,
+  "fields": {
+    "name": "Sterling Silver"
+  }
+},
+{
+  "model": "catalog.material",
+  "pk": 4,
+  "fields": {
+    "name": "Freshwater Pearl"
+  }
+},
+{
+  "model": "catalog.material",
+  "pk": 5,
+  "fields": {
+    "name": "Lab-Grown Diamond"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 1,
+  "fields": {
+    "name": "Solenne Stacking Bands",
+    "slug": "solenne-signet-ring",
+    "sku": "MS-RNG-001",
+    "description": "An everyday triad of hand-burnished yellow gold bands with softly domed and twisted profiles.",
+    "care_instructions": "Store separately in your DORÉLLE suede pouch. Wipe gently with a dry polishing cloth after wear.",
+    "category": 1,
+    "price": "2450.00",
+    "sale_price": null,
+    "is_featured": true,
+    "is_published": true,
+    "is_demo": true,
+    "popularity": 97,
+    "created_at": "2026-12-07T13:55:10.158Z",
+    "updated_at": "2026-12-07T14:34:20.795Z",
+    "collections": [
+      1,
+      4
+    ],
+    "materials": [
+      1
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 2,
+  "fields": {
+    "name": "Aurelia Solitaire Ring",
+    "slug": "aurelia-solitaire-ring",
+    "sku": "MS-RNG-002",
+    "description": "Cathedral-set oval lab-grown diamond held in four tapered gold claws beside pavé eternity bands.",
+    "care_instructions": "Store separately in your DORÉLLE suede pouch. Wipe gently with a dry polishing cloth after wear.",
+    "category": 1,
+    "price": "6800.00",
+    "sale_price": "6200.00",
+    "is_featured": true,
+    "is_published": true,
+    "is_demo": true,
+    "popularity": 89,
+    "created_at": "2026-12-07T13:55:10.194Z",
+    "updated_at": "2026-12-07T14:34:20.983Z",
+    "collections": [
+      1,
+      2
+    ],
+    "materials": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 3,
+  "fields": {
+    "name": "Lumière Diamond Drop Pendant",
+    "slug": "lumiere-medallion-pendant",
+    "sku": "MS-NCK-001",
+    "description": "Open teardrop gold pendant cradling a brilliant-cut solitaire diamond on a fine cable chain.",
+    "care_instructions": "Store separately in your DORÉLLE suede pouch. Wipe gently with a dry polishing cloth after wear.",
+    "category": 2,
+    "price": "2850.00",
+    "sale_price": null,
+    "is_featured": true,
+    "is_published": true,
+    "is_demo": true,
+    "popularity": 94,
+    "created_at": "2026-12-07T13:55:10.225Z",
+    "updated_at": "2026-12-07T14:34:21.096Z",
+    "collections": [
+      1,
+      2
+    ],
+    "materials": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 4,
+  "fields": {
+    "name": "Infini Sculpted Pendant",
+    "slug": "nile-baroque-pearl-strand",
+    "sku": "MS-NCK-002",
+    "description": "Fluid infinity ribbon forged in warm gold centered by an oval bezel-set diamond.",
+    "care_instructions": "Store separately in your DORÉLLE suede pouch. Wipe gently with a dry polishing cloth after wear.",
+    "category": 2,
+    "price": "2350.00",
+    "sale_price": "2090.00",
+    "is_featured": false,
+    "is_published": true,
+    "is_demo": true,
+    "popularity": 82,
+    "created_at": "2026-12-07T13:55:10.251Z",
+    "updated_at": "2026-12-07T14:34:21.312Z",
+    "collections": [
+      1,
+      4
+    ],
+    "materials": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 5,
+  "fields": {
+    "name": "Céleste Architectural Cuff",
+    "slug": "celeste-sculpted-cuff",
+    "sku": "MS-BRC-001",
+    "description": "Sculpted wide-band gold cuff engineered for balanced architectural poise.",
+    "care_instructions": "Store separately in your DORÉLLE suede pouch. Wipe gently with a dry polishing cloth after wear.",
+    "category": 3,
+    "price": "4600.00",
+    "sale_price": null,
+    "is_featured": true,
+    "is_published": true,
+    "is_demo": true,
+    "popularity": 89,
+    "created_at": "2026-12-07T13:55:10.276Z",
+    "updated_at": "2026-12-07T14:34:21.718Z",
+    "collections": [
+      1
+    ],
+    "materials": [
+      1
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 6,
+  "fields": {
+    "name": "Souverain Pavé Torque Cuff",
+    "slug": "vesper-fine-tennis-bracelet",
+    "sku": "MS-BRC-002",
+    "description": "Wraparound gold torque bangle accented with micro-pavé diamonds along the clasp and tip.",
+    "care_instructions": "Store separately in your DORÉLLE suede pouch. Wipe gently with a dry polishing cloth after wear.",
+    "category": 3,
+    "price": "5900.00",
+    "sale_price": null,
+    "is_featured": true,
+    "is_published": true,
+    "is_demo": true,
+    "popularity": 93,
+    "created_at": "2026-12-07T13:55:10.302Z",
+    "updated_at": "2026-12-07T14:34:21.866Z",
+    "collections": [
+      1,
+      2
+    ],
+    "materials": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 7,
+  "fields": {
+    "name": "Étoile Baroque Pearl Drops",
+    "slug": "etoile-pearl-drop-earrings",
+    "sku": "MS-EAR-001",
+    "description": "Luminous baroque freshwater pearls suspended from organic sculpted gold hoops.",
+    "care_instructions": "Store separately in your DORÉLLE suede pouch. Wipe gently with a dry polishing cloth after wear.",
+    "category": 4,
+    "price": "1680.00",
+    "sale_price": null,
+    "is_featured": true,
+    "is_published": true,
+    "is_demo": true,
+    "popularity": 91,
+    "created_at": "2026-12-07T13:55:10.328Z",
+    "updated_at": "2026-12-07T14:34:22.106Z",
+    "collections": [
+      2,
+      3
+    ],
+    "materials": [
+      1,
+      4
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 8,
+  "fields": {
+    "name": "Arcadia Twisted Gold Hoops",
+    "slug": "arcadia-silver-hoops",
+    "sku": "MS-EAR-002",
+    "description": "Rope-twisted gold hoops crafted for featherlight balance with mirror-finish sheen.",
+    "care_instructions": "Store separately in your DORÉLLE suede pouch. Wipe gently with a dry polishing cloth after wear.",
+    "category": 4,
+    "price": "1450.00",
+    "sale_price": "1280.00",
+    "is_featured": false,
+    "is_published": true,
+    "is_demo": true,
+    "popularity": 84,
+    "created_at": "2026-12-07T13:55:10.350Z",
+    "updated_at": "2026-12-07T14:34:22.342Z",
+    "collections": [
+      1,
+      4
+    ],
+    "materials": [
+      1
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 9,
+  "fields": {
+    "name": "Fleur Diamond Petal Necklace",
+    "slug": "fleur-diamond-petal-necklace",
+    "sku": "MS-NCK-003",
+    "description": "Openwork five-petal gold bloom with a central bezel-set diamond on an everyday fine chain.",
+    "care_instructions": "Store separately in your DORÉLLE suede pouch. Wipe gently with a dry polishing cloth after wear.",
+    "category": 2,
+    "price": "2150.00",
+    "sale_price": null,
+    "is_featured": true,
+    "is_published": true,
+    "is_demo": true,
+    "popularity": 88,
+    "created_at": "2026-12-07T14:31:43.291Z",
+    "updated_at": "2026-12-07T14:34:21.422Z",
+    "collections": [
+      2,
+      4
+    ],
+    "materials": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 10,
+  "fields": {
+    "name": "Trèfle Mother-of-Pearl Necklace",
+    "slug": "trefle-mother-of-pearl-necklace",
+    "sku": "MS-NCK-004",
+    "description": "Luminous mother-of-pearl quatrefoil framed in hand-beaded gold milgrain.",
+    "care_instructions": "Store separately in your DORÉLLE suede pouch. Wipe gently with a dry polishing cloth after wear.",
+    "category": 2,
+    "price": "2680.00",
+    "sale_price": null,
+    "is_featured": true,
+    "is_published": true,
+    "is_demo": true,
+    "popularity": 91,
+    "created_at": "2026-12-07T14:31:43.444Z",
+    "updated_at": "2026-12-07T14:34:21.571Z",
+    "collections": [
+      3,
+      4
+    ],
+    "materials": [
+      1,
+      4
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 11,
+  "fields": {
+    "name": "Vesper Gold Chain Stack",
+    "slug": "vesper-gold-chain-stack",
+    "sku": "MS-BRC-003",
+    "description": "Four curated layering chains—paperclip, herringbone, beaded, and figaro—in warm gold.",
+    "care_instructions": "Store separately in your DORÉLLE suede pouch. Wipe gently with a dry polishing cloth after wear.",
+    "category": 3,
+    "price": "3150.00",
+    "sale_price": "2790.00",
+    "is_featured": false,
+    "is_published": true,
+    "is_demo": true,
+    "popularity": 80,
+    "created_at": "2026-12-07T14:31:43.863Z",
+    "updated_at": "2026-12-07T14:34:22.003Z",
+    "collections": [
+      1,
+      4
+    ],
+    "materials": [
+      1
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 12,
+  "fields": {
+    "name": "Dorelle Gold",
+    "slug": "dorelle-gold",
+    "sku": "Comes with Package",
+    "description": "Comes with package",
+    "care_instructions": "",
+    "category": 2,
+    "price": "120.00",
+    "sale_price": "150.00",
+    "is_featured": false,
+    "is_published": true,
+    "is_demo": false,
+    "popularity": 0,
+    "created_at": "2026-12-19T22:53:10.269Z",
+    "updated_at": "2026-12-19T22:53:10.270Z",
+    "collections": [],
+    "materials": []
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 55,
+  "fields": {
+    "product": 1,
+    "image": "products/solenne-signet-ring-1_lGDGB36.jpg",
+    "alt": "Solenne Stacking Bands view 1",
+    "position": 0
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 56,
+  "fields": {
+    "product": 1,
+    "image": "products/solenne-signet-ring-2_9CbiyUX.jpg",
+    "alt": "Solenne Stacking Bands view 2",
+    "position": 1
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 57,
+  "fields": {
+    "product": 2,
+    "image": "products/aurelia-solitaire-ring-1_YPHvmz1.jpg",
+    "alt": "Aurelia Solitaire Ring view 1",
+    "position": 0
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 58,
+  "fields": {
+    "product": 2,
+    "image": "products/aurelia-solitaire-ring-2_1QEzQtJ.jpg",
+    "alt": "Aurelia Solitaire Ring view 2",
+    "position": 1
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 59,
+  "fields": {
+    "product": 3,
+    "image": "products/lumiere-medallion-pendant-1_Lq5SMw2.jpg",
+    "alt": "Lumière Diamond Drop Pendant view 1",
+    "position": 0
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 60,
+  "fields": {
+    "product": 3,
+    "image": "products/lumiere-medallion-pendant-2_1gcOKJO.jpg",
+    "alt": "Lumière Diamond Drop Pendant view 2",
+    "position": 1
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 61,
+  "fields": {
+    "product": 4,
+    "image": "products/nile-baroque-pearl-strand-1_kqYBZsb.jpg",
+    "alt": "Infini Sculpted Pendant view 1",
+    "position": 0
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 62,
+  "fields": {
+    "product": 4,
+    "image": "products/nile-baroque-pearl-strand-2_y0GS1yN.jpg",
+    "alt": "Infini Sculpted Pendant view 2",
+    "position": 1
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 63,
+  "fields": {
+    "product": 9,
+    "image": "products/fleur-diamond-petal-necklace-1_ASa5x97.jpg",
+    "alt": "Fleur Diamond Petal Necklace view 1",
+    "position": 0
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 64,
+  "fields": {
+    "product": 9,
+    "image": "products/fleur-diamond-petal-necklace-2_vgNtULH.jpg",
+    "alt": "Fleur Diamond Petal Necklace view 2",
+    "position": 1
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 65,
+  "fields": {
+    "product": 10,
+    "image": "products/trefle-mother-of-pearl-necklace-1_FEmJihd.jpg",
+    "alt": "Trèfle Mother-of-Pearl Necklace view 1",
+    "position": 0
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 66,
+  "fields": {
+    "product": 10,
+    "image": "products/trefle-mother-of-pearl-necklace-2_H3kXrgI.jpg",
+    "alt": "Trèfle Mother-of-Pearl Necklace view 2",
+    "position": 1
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 67,
+  "fields": {
+    "product": 5,
+    "image": "products/celeste-sculpted-cuff-1_XGoxwbs.jpg",
+    "alt": "Céleste Architectural Cuff view 1",
+    "position": 0
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 68,
+  "fields": {
+    "product": 5,
+    "image": "products/celeste-sculpted-cuff-2_TKiGkJi.jpg",
+    "alt": "Céleste Architectural Cuff view 2",
+    "position": 1
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 69,
+  "fields": {
+    "product": 6,
+    "image": "products/vesper-fine-tennis-bracelet-1_avJSYkN.jpg",
+    "alt": "Souverain Pavé Torque Cuff view 1",
+    "position": 0
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 70,
+  "fields": {
+    "product": 6,
+    "image": "products/vesper-fine-tennis-bracelet-2_AebCnR5.jpg",
+    "alt": "Souverain Pavé Torque Cuff view 2",
+    "position": 1
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 71,
+  "fields": {
+    "product": 11,
+    "image": "products/vesper-gold-chain-stack-1_eLFONG3.jpg",
+    "alt": "Vesper Gold Chain Stack view 1",
+    "position": 0
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 72,
+  "fields": {
+    "product": 11,
+    "image": "products/vesper-gold-chain-stack-2_xU3V2HU.jpg",
+    "alt": "Vesper Gold Chain Stack view 2",
+    "position": 1
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 73,
+  "fields": {
+    "product": 7,
+    "image": "products/etoile-pearl-drop-earrings-1_Tj5pGK5.jpg",
+    "alt": "Étoile Baroque Pearl Drops view 1",
+    "position": 0
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 74,
+  "fields": {
+    "product": 7,
+    "image": "products/etoile-pearl-drop-earrings-2_DwkuICX.jpg",
+    "alt": "Étoile Baroque Pearl Drops view 2",
+    "position": 1
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 75,
+  "fields": {
+    "product": 8,
+    "image": "products/arcadia-silver-hoops-1_eWWkRwZ.jpg",
+    "alt": "Arcadia Twisted Gold Hoops view 1",
+    "position": 0
+  }
+},
+{
+  "model": "catalog.productimage",
+  "pk": 76,
+  "fields": {
+    "product": 8,
+    "image": "products/arcadia-silver-hoops-2_TIm5tSX.jpg",
+    "alt": "Arcadia Twisted Gold Hoops view 2",
+    "position": 1
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 1,
+  "fields": {
+    "product": 1,
+    "size": "Size 52",
+    "colour": "Yellow Gold",
+    "sku": "MS-RNG-001-52",
+    "stock": 7,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 2,
+  "fields": {
+    "product": 1,
+    "size": "Size 54",
+    "colour": "Yellow Gold",
+    "sku": "MS-RNG-001-54",
+    "stock": 5,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 3,
+  "fields": {
+    "product": 1,
+    "size": "Size 56",
+    "colour": "Yellow Gold",
+    "sku": "MS-RNG-001-56",
+    "stock": 2,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 4,
+  "fields": {
+    "product": 2,
+    "size": "Size 50",
+    "colour": "Yellow Gold",
+    "sku": "MS-RNG-002-50",
+    "stock": 3,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 5,
+  "fields": {
+    "product": 2,
+    "size": "Size 52",
+    "colour": "Rose Gold",
+    "sku": "MS-RNG-002-52R",
+    "stock": 3,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 6,
+  "fields": {
+    "product": 3,
+    "size": "45cm",
+    "colour": "Yellow Gold",
+    "sku": "MS-NCK-001-45",
+    "stock": 10,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 7,
+  "fields": {
+    "product": 3,
+    "size": "50cm",
+    "colour": "Yellow Gold",
+    "sku": "MS-NCK-001-50",
+    "stock": 6,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 8,
+  "fields": {
+    "product": 4,
+    "size": "42cm",
+    "colour": "Yellow Gold",
+    "sku": "MS-NCK-002-42",
+    "stock": 7,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 9,
+  "fields": {
+    "product": 5,
+    "size": "Small",
+    "colour": "Yellow Gold",
+    "sku": "MS-BRC-001-S",
+    "stock": 5,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 10,
+  "fields": {
+    "product": 5,
+    "size": "Medium",
+    "colour": "Yellow Gold",
+    "sku": "MS-BRC-001-M",
+    "stock": 6,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 11,
+  "fields": {
+    "product": 6,
+    "size": "17cm",
+    "colour": "Yellow Gold",
+    "sku": "MS-BRC-002-17",
+    "stock": 4,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 12,
+  "fields": {
+    "product": 6,
+    "size": "18cm",
+    "colour": "Yellow Gold",
+    "sku": "MS-BRC-002-18",
+    "stock": 2,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 13,
+  "fields": {
+    "product": 7,
+    "size": "One Size",
+    "colour": "Gold / Pearl",
+    "sku": "MS-EAR-001-OS",
+    "stock": 11,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 14,
+  "fields": {
+    "product": 8,
+    "size": "22mm",
+    "colour": "Yellow Gold",
+    "sku": "MS-EAR-002-22",
+    "stock": 14,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 15,
+  "fields": {
+    "product": 8,
+    "size": "30mm",
+    "colour": "Yellow Gold",
+    "sku": "MS-EAR-002-30",
+    "stock": 9,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 16,
+  "fields": {
+    "product": 9,
+    "size": "42cm",
+    "colour": "Yellow Gold",
+    "sku": "MS-NCK-003-42",
+    "stock": 8,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 17,
+  "fields": {
+    "product": 9,
+    "size": "45cm",
+    "colour": "Yellow Gold",
+    "sku": "MS-NCK-003-45",
+    "stock": 5,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 18,
+  "fields": {
+    "product": 10,
+    "size": "42cm",
+    "colour": "Gold / Mother-of-Pearl",
+    "sku": "MS-NCK-004-42",
+    "stock": 6,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 19,
+  "fields": {
+    "product": 6,
+    "size": "16cm",
+    "colour": "Yellow Gold",
+    "sku": "MS-BRC-002-16",
+    "stock": 4,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 20,
+  "fields": {
+    "product": 11,
+    "size": "17cm",
+    "colour": "Yellow Gold",
+    "sku": "MS-BRC-003-17",
+    "stock": 8,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "catalog.variant",
+  "pk": 21,
+  "fields": {
+    "product": 11,
+    "size": "18cm",
+    "colour": "Yellow Gold",
+    "sku": "MS-BRC-003-18",
+    "stock": 5,
+    "low_stock_threshold": 3,
+    "price_override": null
+  }
+},
+{
+  "model": "cms.sitesettings",
+  "pk": 1,
+  "fields": {
+    "announcement_text": "Online-only fine jewellery from Kumasi — insured delivery across Kumasi & nationwide Ghana",
+    "announcement_active": true,
+    "about_title": "Fine Jewellery from Kumasi, Exclusively Online",
+    "about_body": "Founded by Adwoa Oppong Dwumah, DORÉLLE is an online-only fine jewellery house based in Kumasi, Ghana. Every ring, pendant, and cuff is finished in warm gold or sterling silver and dispatched nationwide in insured presentation packaging.",
+    "contact_email": "atelier@dorelle.example",
+    "contact_phone": "+233 30 255 0190",
+    "contact_address": "Kumasi, Ashanti Region, Ghana (Online Only)",
+    "instagram_url": "https://instagram.com/dorelleatelier",
+    "facebook_url": "https://facebook.com/dorelleatelier",
+    "tiktok_url": "https://tiktok.com/@dorelleatelier"
+  }
+},
+{
+  "model": "cms.banner",
+  "pk": 7,
+  "fields": {
+    "slot": "hero",
+    "headline": "Quiet Radiance in Warm Gold",
+    "subtext": "Online-only heirloom rings, sculptural cuffs, and freshwater pearls dispatched from Kumasi.",
+    "image": "banners/hero-fine-gold_Xqc4p95.jpg",
+    "cta_label": "Explore the Collection",
+    "cta_url": "/shop",
+    "is_active": true,
+    "position": 1
+  }
+},
+{
+  "model": "cms.banner",
+  "pk": 8,
+  "fields": {
+    "slot": "campaign",
+    "headline": "The Bridal & Heirloom Edit",
+    "subtext": "Bespoke solitaires and pavé bands crafted to order.",
+    "image": "banners/campaign-bridal_NgRGD2w.jpg",
+    "cta_label": "View Bridal",
+    "cta_url": "/collections/bridal-heirloom",
+    "is_active": true,
+    "position": 2
+  }
+},
+{
+  "model": "cms.testimonial",
+  "pk": 1,
+  "fields": {
+    "author": "Akosua B.",
+    "rating": 5,
+    "body": "The Solenne signet ring arrived in the most thoughtful suede case. The weight and satin gold finish feel truly heirloom.",
+    "is_published": true
+  }
+},
+{
+  "model": "cms.testimonial",
+  "pk": 2,
+  "fields": {
+    "author": "Efua D.",
+    "rating": 5,
+    "body": "Ordered the Étoile pearl drops online from Kumasi—delivered the next afternoon with impeccable attention to detail.",
+    "is_published": true
+  }
+},
+{
+  "model": "cms.testimonial",
+  "pk": 3,
+  "fields": {
+    "author": "Nana K.",
+    "rating": 5,
+    "body": "Virtual sizing guidance with the DORÉLLE online concierge made choosing our solitaire effortless.",
+    "is_published": true
+  }
+},
+{
+  "model": "orders.shippingmethod",
+  "pk": 1,
+  "fields": {
+    "name": "Accra Express Courier",
+    "fee": "45.00",
+    "estimated_days": "1-2 business days",
+    "is_active": false
+  }
+},
+{
+  "model": "orders.shippingmethod",
+  "pk": 2,
+  "fields": {
+    "name": "Nationwide Insured Delivery",
+    "fee": "85.00",
+    "estimated_days": "2-4 business days across Ghana",
+    "is_active": true
+  }
+},
+{
+  "model": "orders.shippingmethod",
+  "pk": 3,
+  "fields": {
+    "name": "Atelier Private Pickup (Cantonments)",
+    "fee": "0.00",
+    "estimated_days": "Same day by appointment",
+    "is_active": false
+  }
+},
+{
+  "model": "orders.shippingmethod",
+  "pk": 4,
+  "fields": {
+    "name": "Kumasi Express Courier",
+    "fee": "35.00",
+    "estimated_days": "Same-day / next business day in Kumasi",
+    "is_active": true
+  }
+}
+]

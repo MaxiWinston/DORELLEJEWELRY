@@ -49,5 +49,6 @@ The free database expires after 30 days. The preview has no Paystack credentials
 and is unsuitable for real orders. Uploaded files on the free service are
 ephemeral. Use durable media storage and a paid database before production use.
 
-The database starts empty. The existing `seed_demo` command creates demo users
-and orders, including a demo administrator, so it is not run automatically.
+The preview initializes the product catalog, public content and shipping methods
+from `storefront.json` when the database is empty. It does not import user
+accounts or orders. The separate `seed_demo` command is not run automatically.

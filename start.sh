@@ -2,6 +2,9 @@
 set -eu
 cd /app/backend
 python manage.py migrate --noinput
+if [ "${LOAD_STOREFRONT_SEED:-0}" = "1" ]; then
+  python manage.py initialize_storefront
+fi
 python manage.py collectstatic --noinput
 gunicorn config.wsgi:application --bind 127.0.0.1:8000 --workers 2 &
 backend_pid=$!
