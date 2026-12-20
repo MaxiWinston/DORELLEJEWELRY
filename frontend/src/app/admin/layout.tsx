@@ -1,10 +1,25 @@
 "use client";
 
 import Link from "next/link";
+import { Montserrat, Poppins } from "next/font/google";
 import { usePathname } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
 import { Sidebar } from "../../components/admin/Sidebar";
 import { useAuthStore } from "../../lib/auth";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--admin-poppins",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--admin-montserrat",
+});
+
+const adminTypography = `admin-type ${poppins.variable} ${montserrat.variable}`;
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname() || "/admin";
@@ -24,16 +39,16 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   }, [mounted, access, refreshProfile]);
 
   if (pathname === "/admin/login") {
-    return <div className="min-h-dvh bg-white text-black">{children}</div>;
+    return <div className={`${adminTypography} min-h-dvh bg-white text-black`}>{children}</div>;
   }
 
   if (!mounted) {
-    return <div className="p-8 text-sm text-neutral-600">Loading atelier workspace...</div>;
+    return <div className={`${adminTypography} p-8 text-sm text-neutral-600`}>Loading atelier workspace...</div>;
   }
 
   if (!user || !user.is_admin_user) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-white px-4">
+      <div className={`${adminTypography} flex min-h-dvh items-center justify-center bg-white px-4`}>
         <div className="max-w-md rounded-2xl border border-neutral-200 bg-neutral-50 p-8 text-center shadow-sm">
           <p className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-neutral-600">
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-walnut" aria-hidden="true" />
@@ -63,7 +78,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-white text-black lg:flex-row">
+    <div className={`${adminTypography} flex min-h-dvh flex-col bg-white text-black lg:flex-row`}>
       <Sidebar />
       <main className="flex-1 p-6 lg:p-10">{children}</main>
     </div>

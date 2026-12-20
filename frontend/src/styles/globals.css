@@ -185,3 +185,15 @@ select:user-invalid {
   inset-block-start: 0;
   z-index: 1;
 }
+
+
+.admin-type {
+  font-family: var(--admin-montserrat), sans-serif;
+}
+
+.admin-type h1,
+.admin-type h2,
+.admin-type h3,
+.admin-type .font-serif {
+  font-family: var(--admin-poppins), sans-serif;
+}
