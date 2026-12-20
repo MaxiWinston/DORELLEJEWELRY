@@ -19,7 +19,7 @@ const sans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "DORÉLLE — Fine Jewellery Atelier",
   description:
-    "Contemporary jewellery from Kumasi, Ghana, with nationwide delivery.",
+    "Contemporary jewellery with nationwide delivery in Ghana.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

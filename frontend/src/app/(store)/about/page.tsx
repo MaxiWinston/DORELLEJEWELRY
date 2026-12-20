@@ -18,11 +18,11 @@ export default function AboutPage() {
           <span className="text-walnut">DORÉLLE</span> Atelier
         </p>
         <h1 className="mt-3 font-serif text-4xl text-black sm:text-5xl">
-          {settings?.about_title || "Fine Jewellery from Kumasi, Exclusively Online"}
+          {settings?.about_title || "Contemporary Jewellery Online"}
         </h1>
         <p className="mt-6 text-base leading-relaxed text-neutral-700">
           {settings?.about_body ||
-            "Founded by Adwoa Oppong Dwumah, DORÉLLE is an online jewellery house in Kumasi, Ghana, celebrating contemporary design."}
+            "Founded by Adwoa Oppong Dwumah, DORÉLLE is an online jewellery house in Ghana celebrating contemporary design."}
         </p>
         <p className="mt-4 text-xs uppercase tracking-[0.18em] text-neutral-500">
           Founder &amp; Owner · <span className="font-medium text-walnut">Adwoa Oppong Dwumah</span>

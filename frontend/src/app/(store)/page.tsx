@@ -201,7 +201,7 @@ export default function HomePage() {
             <h2 className="font-serif text-3xl text-espresso sm:text-4xl">
               {campaignBanner?.headline ||
                 settings?.about_title ||
-                "Fine Jewellery from Kumasi, Exclusively Online"}
+                "Contemporary Jewellery Online"}
             </h2>
             <p className="text-sm leading-relaxed text-walnut">
               {campaignBanner?.subtext || settings?.about_body}
