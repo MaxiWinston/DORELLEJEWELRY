@@ -130,7 +130,7 @@
   "model": "catalog.product",
   "pk": 1,
   "fields": {
-    "name": "Solenne Stacking Bands",
+    "name": "Stacking Bands",
     "slug": "solenne-signet-ring",
     "sku": "MS-RNG-001",
     "description": "An everyday triad of hand-burnished yellow gold bands with softly domed and twisted profiles.",
@@ -157,7 +157,7 @@
   "model": "catalog.product",
   "pk": 2,
   "fields": {
-    "name": "Aurelia Solitaire Ring",
+    "name": "Oval Solitaire Ring",
     "slug": "aurelia-solitaire-ring",
     "sku": "MS-RNG-002",
     "description": "Cathedral-set oval lab-grown diamond held in four tapered gold claws beside pavé eternity bands.",
@@ -185,7 +185,7 @@
   "model": "catalog.product",
   "pk": 3,
   "fields": {
-    "name": "Lumière Diamond Drop Pendant",
+    "name": "Diamond Drop Pendant",
     "slug": "lumiere-medallion-pendant",
     "sku": "MS-NCK-001",
     "description": "Open teardrop gold pendant cradling a brilliant-cut solitaire diamond on a fine cable chain.",
@@ -213,7 +213,7 @@
   "model": "catalog.product",
   "pk": 4,
   "fields": {
-    "name": "Infini Sculpted Pendant",
+    "name": "Infinity Pendant",
     "slug": "nile-baroque-pearl-strand",
     "sku": "MS-NCK-002",
     "description": "Fluid infinity ribbon forged in warm gold centered by an oval bezel-set diamond.",
@@ -241,7 +241,7 @@
   "model": "catalog.product",
   "pk": 5,
   "fields": {
-    "name": "Céleste Architectural Cuff",
+    "name": "Wide Cuff",
     "slug": "celeste-sculpted-cuff",
     "sku": "MS-BRC-001",
     "description": "Sculpted wide-band gold cuff engineered for balanced architectural poise.",
@@ -267,7 +267,7 @@
   "model": "catalog.product",
   "pk": 6,
   "fields": {
-    "name": "Souverain Pavé Torque Cuff",
+    "name": "Diamond Cuff",
     "slug": "vesper-fine-tennis-bracelet",
     "sku": "MS-BRC-002",
     "description": "Wraparound gold torque bangle accented with micro-pavé diamonds along the clasp and tip.",
@@ -295,7 +295,7 @@
   "model": "catalog.product",
   "pk": 7,
   "fields": {
-    "name": "Étoile Baroque Pearl Drops",
+    "name": "Pearl Drop Earrings",
     "slug": "etoile-pearl-drop-earrings",
     "sku": "MS-EAR-001",
     "description": "Luminous baroque freshwater pearls suspended from organic sculpted gold hoops.",
@@ -323,7 +323,7 @@
   "model": "catalog.product",
   "pk": 8,
   "fields": {
-    "name": "Arcadia Twisted Gold Hoops",
+    "name": "Twisted Hoops",
     "slug": "arcadia-silver-hoops",
     "sku": "MS-EAR-002",
     "description": "Rope-twisted gold hoops crafted for featherlight balance with mirror-finish sheen.",
@@ -350,7 +350,7 @@
   "model": "catalog.product",
   "pk": 9,
   "fields": {
-    "name": "Fleur Diamond Petal Necklace",
+    "name": "Petal Diamond Necklace",
     "slug": "fleur-diamond-petal-necklace",
     "sku": "MS-NCK-003",
     "description": "Openwork five-petal gold bloom with a central bezel-set diamond on an everyday fine chain.",
@@ -378,7 +378,7 @@
   "model": "catalog.product",
   "pk": 10,
   "fields": {
-    "name": "Trèfle Mother-of-Pearl Necklace",
+    "name": "Mother-of-Pearl Necklace",
     "slug": "trefle-mother-of-pearl-necklace",
     "sku": "MS-NCK-004",
     "description": "Luminous mother-of-pearl quatrefoil framed in hand-beaded gold milgrain.",
@@ -406,7 +406,7 @@
   "model": "catalog.product",
   "pk": 11,
   "fields": {
-    "name": "Vesper Gold Chain Stack",
+    "name": "Layered Chain Set",
     "slug": "vesper-gold-chain-stack",
     "sku": "MS-BRC-003",
     "description": "Four curated layering chains—paperclip, herringbone, beaded, and figaro—in warm gold.",
@@ -433,7 +433,7 @@
   "model": "catalog.product",
   "pk": 12,
   "fields": {
-    "name": "Dorelle Gold",
+    "name": "Dorelle Classic",
     "slug": "dorelle-gold",
     "sku": "Comes with Package",
     "description": "Comes with package",
