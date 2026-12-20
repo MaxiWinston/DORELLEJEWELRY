@@ -47,9 +47,9 @@
   "model": "catalog.collection",
   "pk": 1,
   "fields": {
-    "name": "Signature Gold",
+    "name": "Sculptural Forms",
     "slug": "signature-gold",
-    "description": "Architectural silhouettes finished in warm yellow and rose gold.",
+    "description": "Distinctive silhouettes for everyday wear and special occasions.",
     "image": "collections/col-signature-gold_FPhUoWr.jpg",
     "is_visible": true,
     "position": 1
@@ -951,7 +951,7 @@
     "announcement_text": "Online-only fine jewellery from Kumasi — insured delivery across Kumasi & nationwide Ghana",
     "announcement_active": true,
     "about_title": "Fine Jewellery from Kumasi, Exclusively Online",
-    "about_body": "Founded by Adwoa Oppong Dwumah, DORÉLLE is an online-only fine jewellery house based in Kumasi, Ghana. Every ring, pendant, and cuff is finished in warm gold or sterling silver and dispatched nationwide in insured presentation packaging.",
+    "about_body": "Founded by Adwoa Oppong Dwumah, DORÉLLE is an online jewellery house based in Kumasi, Ghana. Our collection brings together pieces for everyday wear and special celebrations, with delivery across Ghana.",
     "contact_email": "atelier@dorelle.example",
     "contact_phone": "+233 30 255 0190",
     "contact_address": "Kumasi, Ashanti Region, Ghana (Online Only)",
@@ -965,8 +965,8 @@
   "pk": 7,
   "fields": {
     "slot": "hero",
-    "headline": "Quiet Radiance in Warm Gold",
-    "subtext": "Online-only heirloom rings, sculptural cuffs, and freshwater pearls dispatched from Kumasi.",
+    "headline": "Contemporary Jewellery from Kumasi",
+    "subtext": "Explore pieces for everyday wear and celebrations, curated in Kumasi and delivered across Ghana.",
     "image": "banners/hero-fine-gold_Xqc4p95.jpg",
     "cta_label": "Explore the Collection",
     "cta_url": "/shop",

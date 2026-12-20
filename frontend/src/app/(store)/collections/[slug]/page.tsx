@@ -48,13 +48,13 @@ export default function CollectionDetailPage() {
       </div>
 
       {isLoading ? (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
           {[0, 1, 2, 3].map((n) => (
             <div key={n} className="aspect-[4/5] animate-pulse bg-ivory" />
           ))}
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
           {products.map((product) => (
             <ProductCard
               key={product.id}

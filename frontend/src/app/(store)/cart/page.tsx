@@ -68,7 +68,7 @@ export default function CartPage() {
         <div className="border border-clay/30 bg-ivory p-12 text-center">
           <h2 className="font-serif text-2xl text-espresso">Your bag is empty</h2>
           <p className="mt-2 text-sm text-walnut">
-            Explore our latest gold, heirloom diamond, and pearl pieces.
+            Explore our latest jewellery from Kumasi.
           </p>
           <Link
             href="/shop"

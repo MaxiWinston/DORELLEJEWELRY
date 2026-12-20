@@ -2,10 +2,10 @@ import Link from "next/link";
 import { Banner, resolveMediaUrl } from "../../lib/api";
 
 export function Hero({ banner }: { banner?: Banner | null }) {
-  const headline = banner?.headline || "Quiet Radiance in Warm Gold";
+  const headline = banner?.headline || "Contemporary Jewellery from Kumasi";
   const subtext =
     banner?.subtext ||
-    "Online-only heirloom rings, sculptural cuffs, and freshwater pearls dispatched from Kumasi.";
+    "Explore pieces for everyday wear and celebrations, curated in Kumasi and delivered across Ghana.";
   const ctaLabel = banner?.cta_label || "Explore the Collection";
   const ctaUrl = banner?.cta_url || "/shop";
   const imgUrl = resolveMediaUrl(banner?.image);

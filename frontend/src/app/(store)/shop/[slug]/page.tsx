@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { presentationBox } from "../../../../lib/presentation-packaging";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -151,18 +152,11 @@ export default function ProductDetailPage() {
 
           <p className="text-sm leading-relaxed text-walnut">{product.description}</p>
 
-          {product.materials?.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {product.materials.map((m) => (
-                <span
-                  key={m.id}
-                  className="border border-clay/30 bg-ivory px-3 py-1 text-xs uppercase tracking-wider text-walnut"
-                >
-                  {m.name}
-                </span>
-              ))}
-            </div>
-          )}
+          <div className="border border-clay/30 bg-ivory p-4">
+            <p className="text-xs uppercase tracking-wider text-walnut">Packaging</p>
+            <p className="mt-1 text-sm text-espresso">{presentationBox(product.category?.slug)}</p>
+            <p className="mt-1 text-xs text-walnut">Presented in a DORÉLLE jewellery box.</p>
+          </div>
 
           {product.variants.length > 0 && (
             <fieldset className="space-y-2.5">

@@ -6,11 +6,11 @@ import { FormEvent, Suspense, useEffect, useState } from "react";
 import { ProductCard } from "../../../components/store/ProductCard";
 import { QuickView } from "../../../components/store/QuickView";
 import { Button } from "../../../components/ui/Button";
+import { PRESENTATION_BOXES } from "../../../lib/presentation-packaging";
 import {
   apiFetch,
   Category,
   Collection,
-  Material,
   Paginated,
   Product,
 } from "../../../lib/api";
@@ -19,11 +19,12 @@ function ShopContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+  const [showFilters, setShowFilters] = useState(false);
 
   const [search, setSearch] = useState(searchParams.get("search") || "");
   const [category, setCategory] = useState(searchParams.get("category") || "");
   const [collection, setCollection] = useState(searchParams.get("collection") || "");
-  const [material, setMaterial] = useState(searchParams.get("material") || "");
+  const [packaging, setPackaging] = useState(searchParams.get("packaging") || "");
   const [inStock, setInStock] = useState(searchParams.get("in_stock") === "true");
   const [ordering, setOrdering] = useState(searchParams.get("ordering") || "-popularity");
 
@@ -31,13 +32,15 @@ function ShopContent() {
     setCategory(searchParams.get("category") || "");
     setCollection(searchParams.get("collection") || "");
     setSearch(searchParams.get("search") || "");
+    setPackaging(searchParams.get("packaging") || "");
   }, [searchParams]);
 
   const queryParams = new URLSearchParams();
   if (search) queryParams.set("search", search);
-  if (category) queryParams.set("category", category);
+  if (category || (packaging && PRESENTATION_BOXES[packaging])) {
+    queryParams.set("category", category || packaging);
+  }
   if (collection) queryParams.set("collection", collection);
-  if (material) queryParams.set("material", material);
   if (inStock) queryParams.set("in_stock", "true");
   if (ordering) queryParams.set("ordering", ordering);
 
@@ -58,18 +61,14 @@ function ShopContent() {
     queryFn: () =>
       apiFetch<Paginated<Collection>>("/catalog/collections/", { skipAuth: true }),
   });
-  const { data: materials = [] } = useQuery({
-    queryKey: ["materials"],
-    queryFn: () => apiFetch<Material[]>("/catalog/materials/", { skipAuth: true }),
-  });
-
   function applyFilters(e: FormEvent) {
     e.preventDefault();
+    setShowFilters(false);
     const next = new URLSearchParams();
     if (search) next.set("search", search);
     if (category) next.set("category", category);
     if (collection) next.set("collection", collection);
-    if (material) next.set("material", material);
+    if (packaging) next.set("packaging", packaging);
     if (inStock) next.set("in_stock", "true");
     if (ordering) next.set("ordering", ordering);
     router.replace(`/shop${next.toString() ? `?${next.toString()}` : ""}`);
@@ -79,7 +78,7 @@ function ShopContent() {
     setSearch("");
     setCategory("");
     setCollection("");
-    setMaterial("");
+    setPackaging("");
     setInStock(false);
     setOrdering("-popularity");
     router.replace("/shop");
@@ -99,9 +98,19 @@ function ShopContent() {
       </div>
 
       <search>
+        <button
+          type="button"
+          aria-expanded={showFilters}
+          aria-controls="shop-filters"
+          onClick={() => setShowFilters(!showFilters)}
+          className="mb-4 w-full border border-clay/40 bg-ivory px-4 py-2.5 text-left text-xs uppercase tracking-wider text-espresso sm:hidden"
+        >
+          {showFilters ? "Hide filters" : "Show filters"}
+        </button>
         <form
+          id="shop-filters"
           onSubmit={applyFilters}
-          className="mb-10 grid gap-4 border border-clay/25 bg-ivory p-5 sm:grid-cols-2 lg:grid-cols-6"
+          className={`${showFilters ? "grid" : "hidden sm:grid"} mb-6 gap-4 border border-clay/25 bg-ivory p-5 sm:mb-10 sm:grid-cols-2 lg:grid-cols-6`}
         >
           <div className="lg:col-span-2">
             <label htmlFor="shop-search" className="mb-1.5 block text-[11px] uppercase tracking-wider text-walnut">
@@ -113,7 +122,7 @@ function ShopContent() {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Ring, pearl, gold..."
+              placeholder="Ring, pendant, earrings..."
               className="min-h-11 w-full border border-clay/40 bg-white px-3 text-sm text-espresso focus:border-espresso focus:outline-none"
             />
           </div>
@@ -126,7 +135,7 @@ function ShopContent() {
               id="shop-category"
               name="category"
               value={category}
-              onChange={(e) => setCategory(e.target.value)}
+              onChange={(e) => { setCategory(e.target.value); setPackaging(""); }}
               className="min-h-11 w-full border border-clay/40 bg-white px-3 text-sm text-espresso focus:border-espresso focus:outline-none"
             >
               <option value="">All Categories</option>
@@ -155,19 +164,19 @@ function ShopContent() {
           </div>
 
           <div>
-            <label htmlFor="shop-material" className="mb-1.5 block text-[11px] uppercase tracking-wider text-walnut">
-              Material
+            <label htmlFor="shop-packaging" className="mb-1.5 block text-[11px] uppercase tracking-wider text-walnut">
+              Packaging
             </label>
             <select
-              id="shop-material"
-              name="material"
-              value={material}
-              onChange={(e) => setMaterial(e.target.value)}
+              id="shop-packaging"
+              name="packaging"
+              value={packaging}
+              onChange={(e) => { setPackaging(e.target.value); setCategory(""); }}
               className="min-h-11 w-full border border-clay/40 bg-white px-3 text-sm text-espresso focus:border-espresso focus:outline-none"
             >
-              <option value="">All Materials</option>
-              {materials.map((m) => (
-                <option key={m.id} value={String(m.id)}>{m.name}</option>
+              <option value="">All Presentation Boxes</option>
+              {Object.entries(PRESENTATION_BOXES).map(([key, label]) => (
+                <option key={key} value={key}>{label}</option>
               ))}
             </select>
           </div>
@@ -212,7 +221,7 @@ function ShopContent() {
       </search>
 
       {isLoading ? (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
           {[0, 1, 2, 3].map((n) => (
             <div key={n} className="aspect-[4/5] animate-pulse border border-linen bg-ivory" />
           ))}
@@ -221,14 +230,14 @@ function ShopContent() {
         <div className="border border-clay/30 bg-ivory p-12 text-center">
           <p className="font-serif text-2xl text-espresso">No pieces match these filters</p>
           <p className="mt-2 text-sm text-walnut">
-            Try clearing your search or selecting a different material.
+            Try clearing your search or selecting a different box.
           </p>
           <Button className="mt-6" variant="outline" onClick={clearFilters}>
             Show All Jewellery
           </Button>
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
           {products.map((product) => (
             <ProductCard
               key={product.id}

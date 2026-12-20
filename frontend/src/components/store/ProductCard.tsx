@@ -15,7 +15,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
 
   return (
     <article className="group flex flex-col border border-clay/20 bg-ivory transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-      <div className="relative aspect-[4/5] overflow-hidden bg-ivory">
+      <div className="relative aspect-square overflow-hidden sm:aspect-[4/5] bg-ivory">
         <Link href={`/shop/${product.slug}`} className="relative block h-full w-full">
           {img1 ? (
             <img
@@ -54,19 +54,19 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col justify-between gap-2 p-4">
+      <div className="flex flex-1 flex-col justify-between gap-1 p-2.5 sm:gap-2 sm:p-4">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.16em] text-clay">
+          <p className="text-[10px] uppercase tracking-[0.12em] text-clay sm:text-[11px]">
             {product.category?.name}
           </p>
           <Link href={`/shop/${product.slug}`} className="mt-1 block">
-            <h3 className="font-serif text-lg text-espresso transition-colors group-hover:text-walnut">
+            <h3 className="font-serif text-base leading-tight text-espresso sm:text-lg transition-colors group-hover:text-walnut">
               {product.name}
             </h3>
           </Link>
         </div>
 
-        <div className="flex items-baseline gap-2.5 pt-1">
+        <div className="flex flex-wrap items-baseline gap-1.5 pt-1 sm:gap-2.5">
           <span className="text-sm font-medium text-espresso">
             {formatGHS(product.effective_price)}
           </span>

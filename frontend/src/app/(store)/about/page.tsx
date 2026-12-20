@@ -22,7 +22,7 @@ export default function AboutPage() {
         </h1>
         <p className="mt-6 text-base leading-relaxed text-neutral-700">
           {settings?.about_body ||
-            "Founded by Adwoa Oppong Dwumah, DORÉLLE pairs West African goldsmithing heritage with contemporary architectural lines."}
+            "Founded by Adwoa Oppong Dwumah, DORÉLLE is an online jewellery house in Kumasi, Ghana, celebrating contemporary design."}
         </p>
         <p className="mt-4 text-xs uppercase tracking-[0.18em] text-neutral-500">
           Founder &amp; Owner · <span className="font-medium text-walnut">Adwoa Oppong Dwumah</span>
@@ -30,9 +30,9 @@ export default function AboutPage() {
 
         <div className="mt-10 grid gap-5 border-t border-neutral-200 pt-8 sm:grid-cols-3">
           <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-5">
-            <h2 className="font-serif text-xl text-black">Fine Gold &amp; Silver</h2>
+            <h2 className="font-serif text-xl text-black">Contemporary Design</h2>
             <p className="mt-2 text-sm text-neutral-600">
-              Finished in warm gold and sterling silver, hand-burnished in small batches for enduring lustre.
+              A considered collection of pieces for everyday wear and celebrations across Ghana.
             </p>
           </div>
           <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-5">

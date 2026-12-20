@@ -19,7 +19,7 @@ const sans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "DORÉLLE — Fine Jewellery Atelier",
   description:
-    "Online-only fine gold, heirloom diamond, and freshwater pearl jewellery based in Kumasi, Ghana.",
+    "Contemporary jewellery from Kumasi, Ghana, with nationwide delivery.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

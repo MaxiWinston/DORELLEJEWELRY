@@ -139,7 +139,7 @@ export default function HomePage() {
           </div>
 
           {loadingProducts ? (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
               {[0, 1, 2, 3].map((n) => (
                 <div
                   key={n}
@@ -148,7 +148,7 @@ export default function HomePage() {
               ))}
             </div>
           ) : (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
               {featuredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -182,7 +182,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
           {collections.map((collection) => (
             <CollectionTile key={collection.id} collection={collection} />
           ))}
