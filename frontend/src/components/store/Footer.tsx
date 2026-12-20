@@ -21,7 +21,7 @@ export function Footer() {
             className="h-6 w-auto"
           />
           <p className="text-sm leading-relaxed text-linen/80">
-            Online jewellery from Kumasi, Ghana, for everyday wear and special celebrations.
+            Contemporary jewellery from Kumasi, Ghana, for everyday moments and special celebrations.
           </p>
           <p className="text-xs text-linen/80">
             Founded by Adwoa Oppong Dwumah
