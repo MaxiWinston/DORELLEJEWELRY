@@ -11,8 +11,8 @@ export default function AdminLoginPage() {
   const router = useRouter();
   const setSession = useAuthStore((s) => s.setSession);
 
-  const [email, setEmail] = useState("admin@maison.example");
-  const [password, setPassword] = useState("MaisonAdmin123!");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -103,7 +103,6 @@ export default function AdminLoginPage() {
         </form>
 
         <div className="mt-5 flex justify-between border-t border-neutral-200 pt-4 text-xs text-neutral-600">
-          <span>Owner Demo: admin@maison.example</span>
           <Link href="/" className="text-black underline underline-offset-4 hover:text-walnut">
             Back to Storefront
           </Link>
