@@ -2,6 +2,7 @@
 set -eu
 cd /app/backend
 python manage.py migrate --noinput
+python manage.py ensure_admin
 if [ "${LOAD_STOREFRONT_SEED:-0}" = "1" ]; then
   python manage.py initialize_storefront
 fi
