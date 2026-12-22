@@ -1,25 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Montserrat, Poppins } from "next/font/google";
 import { usePathname } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
 import { Sidebar } from "../../components/admin/Sidebar";
 import { useAuthStore } from "../../lib/auth";
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--admin-poppins",
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--admin-montserrat",
-});
-
-const adminTypography = `admin-type ${poppins.variable} ${montserrat.variable}`;
+const adminTypography = "admin-type";
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname() || "/admin";

@@ -197,3 +197,10 @@ select:user-invalid {
 .admin-type .font-serif {
   font-family: var(--admin-poppins), sans-serif;
 }
+
+:root {
+  --font-serif: "Cormorant Garamond";
+  --font-sans: "Plus Jakarta Sans";
+  --admin-poppins: "Poppins";
+  --admin-montserrat: "Montserrat";
+}
