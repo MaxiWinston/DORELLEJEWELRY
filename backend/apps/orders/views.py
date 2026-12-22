@@ -404,7 +404,7 @@ class ReportsSummaryView(APIView):
             Order.Status.SHIPPED,
             Order.Status.DELIVERED,
         ]
-        paid_orders = Order.objects.filter(status__in=paid_statuses)
+        paid_orders = Order.objects.filter(status__in=paid_statuses, is_demo=False)
         totals = paid_orders.aggregate(
             total_revenue=Sum("total"),
             order_count=Count("id"),
@@ -418,13 +418,13 @@ class ReportsSummaryView(APIView):
             .order_by("date")
         )
         top_products = list(
-            OrderItem.objects.filter(order__status__in=paid_statuses)
+            OrderItem.objects.filter(order__status__in=paid_statuses, order__is_demo=False)
             .values("product_name")
             .annotate(units=Sum("quantity"))
             .order_by("-units")[:5]
         )
-        low_stock_count = Variant.objects.filter(stock__lte=F("low_stock_threshold")).count()
-        pending_count = Order.objects.filter(status=Order.Status.PENDING).count()
+        low_stock_count = Variant.objects.filter(stock__lte=F("low_stock_threshold"), product__is_demo=False).count()
+        pending_count = Order.objects.filter(status=Order.Status.PENDING, is_demo=False).count()
         return Response(
             {
                 "total_revenue": str(totals["total_revenue"] or Decimal("0.00")),
@@ -446,7 +446,7 @@ class ReportsExportView(APIView):
 
     def get(self, request):
         fmt = request.query_params.get("type", "csv").lower()
-        orders = Order.objects.order_by("-created_at")[:200]
+        orders = Order.objects.filter(is_demo=False).order_by("-created_at")[:200]
         if fmt == "pdf":
             buf = io.BytesIO()
             c = canvas.Canvas(buf, pagesize=A4)

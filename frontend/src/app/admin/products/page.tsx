@@ -19,11 +19,12 @@ export default function AdminProductsPage() {
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState<Product | null>(null);
   const [formOpen, setFormOpen] = useState(false);
+  const [showSamples, setShowSamples] = useState(false);
 
   const { data: productsData } = useQuery({
-    queryKey: ["admin-products"],
+    queryKey: ["admin-products", showSamples],
     queryFn: () =>
-      apiFetch<Paginated<Product>>("/catalog/products/?include_unpublished=1"),
+      apiFetch<Paginated<Product>>(`/catalog/products/?include_unpublished=1${showSamples ? "" : "&is_demo=false"}`),
   });
   const { data: categoriesData } = useQuery({
     queryKey: ["admin-categories"],
@@ -61,6 +62,15 @@ export default function AdminProductsPage() {
           + New Piece
         </Button>
       </div>
+
+      <label className="inline-flex items-center gap-2 text-sm text-neutral-600">
+        <input
+          type="checkbox"
+          checked={showSamples}
+          onChange={(e) => setShowSamples(e.target.checked)}
+        />
+        Show sample products
+      </label>
 
       <DataTable
         caption="Products catalog"

@@ -26,7 +26,7 @@ export default function AdminOverviewPage() {
 
   const { data: ordersData } = useQuery({
     queryKey: ["admin-recent-orders"],
-    queryFn: () => apiFetch<Paginated<Order>>("/orders/orders/"),
+    queryFn: () => apiFetch<Paginated<Order>>("/orders/orders/?is_demo=false"),
   });
 
   const orders = (ordersData?.results || []).slice(0, 6);

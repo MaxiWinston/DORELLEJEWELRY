@@ -12,7 +12,7 @@ export default function AdminOrdersPage() {
   const [statusFilter, setStatusFilter] = useState("");
   const [selected, setSelected] = useState<Order | null>(null);
 
-  const qs = statusFilter ? `?status=${statusFilter}` : "";
+  const qs = `?is_demo=false${statusFilter ? `&status=${statusFilter}` : ""}`;
   const { data } = useQuery({
     queryKey: ["admin-orders", statusFilter],
     queryFn: () => apiFetch<Paginated<Order>>(`/orders/orders/${qs}`),
